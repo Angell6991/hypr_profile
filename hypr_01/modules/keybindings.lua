@@ -10,18 +10,15 @@ local   bind_simple =   {
     -------------------------apps------------------------------
     { "Return", "kitty" },
     { "space",  "fuzzel" },
-
-    ------------------control_brillo_pantalla------------------
-    { "f6", "~/.config/mako/scripts/brightness_01.sh" },
-    { "f5", "~/.config/mako/scripts/brightness_02.sh" },
-
+ 
     ------------------------Audio_config-----------------------
-    { "f12", "~/.config/mako/scripts/volume_01.sh" },
-    { "f11", "~/.config/mako/scripts/volume_02.sh" },
+    { "f6", "~/.config/mako/scripts/volume_01.sh" },
+    { "f5", "~/.config/mako/scripts/volume_02.sh" },
     { "f10", "~/.config/mako/scripts/volume_03.sh" },
 
     ---------------------capturas_de_pantalla------------------
-    { "Print", "~/.config/mako/scripts/full_screenshot.sh" },
+    -- { "Print", "~/.config/mako/scripts/full_screenshot.sh" },
+    { "f2", "~/.config/mako/scripts/full_screenshot.sh" },
     -- descarga grim y slurp con sudo pacman -S grim slurp
 
     -----------------------grabar_pantalla---------------------
@@ -42,11 +39,16 @@ local bind_no_simple    =   {
     { "f1", "hyprlock & sleep 2 && systemctl suspend" },
     { "f9", "~/.config/hypr/eww/widget_lock/lock.sh"},
 
+    ------------------control_brillo_pantalla------------------
+    { "f6", "~/.config/mako/scripts/brightness_01.sh" },
+    { "f5", "~/.config/mako/scripts/brightness_02.sh" }, 
+
     ------------------------Audio_config-----------------------
     { "f10", "~/.config/mako/scripts/pause_audio.sh" },
 
     ---------------------capturas_de_pantalla------------------
-    { "Print", "~/.config/mako/scripts/screenshot_of_a_section.sh" },
+    -- { "Print", "~/.config/mako/scripts/screenshot_of_a_section.sh" },
+    { "f2", "~/.config/mako/scripts/screenshot_of_a_section.sh" },
 
 }
 

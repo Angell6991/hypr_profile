@@ -5,7 +5,7 @@ hl.config({
     
     general =   {
         gaps_in     =   15,
-        gaps_out    =   { top = 10, left = 25, right = 25, bottom = 25 },       
+        gaps_out    =   { top = 25, left = 25, right = 25, bottom = 25 },       
 
         border_size = 0,
 
@@ -31,7 +31,7 @@ hl.config({
         shadow = {
             enabled      = true,
             range        = 50,
-            render_power = 5,
+            -- render_power = 5,
             color        = 0xee1e1e1e,
             color_inactive  =   0x80080808,
             -- color_inactive  =   0x002e2e2e,  -- quitar sombra de ventanas 
@@ -42,7 +42,7 @@ hl.config({
             enabled   = true,
             size      = 3,
             passes    = 5,
-            vibrancy  = -10,
+            -- vibrancy  = -10,
         },
     },
 

@@ -21,7 +21,7 @@ end
 --------------------------------------------------------
 
 ----------------------workspace_1-----------------------
-hl.window_rule({ match = { class = "kitty" }, workspace = "1" })
+hl.window_rule({ match = { class = "kitty", }, workspace = "1", fullscreen = false, fullscreen_state = "0 0"})
 hl.window_rule({ match = { class = "firefox" }, workspace = "1" })
 
 ----------------------workspace_2-----------------------

@@ -31,7 +31,7 @@ hl.config({
         shadow = {
             enabled      = true,
             range        = 50,
-            render_power = 5,
+            -- render_power = 5,
             color        = 0x001e1e1e,
             color_inactive  =   0x80080808,
             -- color_inactive  =   0x002e2e2e,  -- quitar sombra de ventanas 
@@ -42,7 +42,7 @@ hl.config({
             enabled   = true,
             size      = 10,
             passes    = 2,
-            vibrancy  = 100,
+            -- vibrancy  = 100,
         },
     },
 

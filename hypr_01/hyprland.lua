@@ -29,5 +29,6 @@ end
 
 --------------- notify new window open -----------------
 -- require("external_functions.texting")
+require("external_functions.info_system")
 
 
