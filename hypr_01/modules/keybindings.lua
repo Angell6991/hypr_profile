@@ -29,6 +29,9 @@ local   bind_simple =   {
     ------------------zbarimg_for_scan_QR----------------------
     { "f7", "~/.config/mako/scripts/zbar_QR.sh" },
     { "f8", "hyprpicker -a" },
+    
+    ---------------------- KANATA -----------------------------
+    { "h", "~/.config/mako/scripts/kanata_init.sh" },
 
 }
 
