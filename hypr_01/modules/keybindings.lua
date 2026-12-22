@@ -11,27 +11,27 @@ local   bind_simple =   {
     { "Return", "kitty" },
     { "space",  "fuzzel" },
  
-    ------------------------Audio_config-----------------------
-    { "f6", "~/.config/mako/scripts/volume_01.sh" },
-    { "f5", "~/.config/mako/scripts/volume_02.sh" },
-    { "f10", "~/.config/mako/scripts/volume_03.sh" },
-
+    ---------------------suspend_system------------------------
+    { "f1", "~/.config/hypr/eww/widget_lock/lock.sh"},
+    
     ---------------------capturas_de_pantalla------------------
-    -- { "Print", "~/.config/mako/scripts/full_screenshot.sh" },
     { "f2", "~/.config/mako/scripts/full_screenshot.sh" },
     -- descarga grim y slurp con sudo pacman -S grim slurp
-
+    
     -----------------------grabar_pantalla---------------------
     { "f3", "~/.config/mako/scripts/video_init.sh" },
-    { "f4", "~/.config/mako/scripts/video_stop.sh" },
     -- descarga: sudo pacman -S wf-recorder
 
-    ------------------zbarimg_for_scan_QR----------------------
-    { "f7", "~/.config/mako/scripts/zbar_QR.sh" },
-    { "f8", "hyprpicker -a" },
-    
+    ------------------scan_color_hexadecimal-------------------
+    { "f4", "hyprpicker -a" },
+
+    ------------------------Audio_config-----------------------
+    { "f5", "~/.config/mako/scripts/volume_02.sh" },
+    { "f6", "~/.config/mako/scripts/volume_01.sh" },
+    { "f7", "~/.config/mako/scripts/pause_audio.sh" },
+
     ---------------------- KANATA -----------------------------
-    { "h", "~/.config/mako/scripts/kanata_init.sh" },
+    { "f8", "~/.config/mako/scripts/kanata_init.sh" },
 
 }
 
@@ -39,20 +39,23 @@ local bind_no_simple    =   {
 
     { "q",  "command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'" },
     { "l",  "~/.eww/target/release/eww -c ~/.config/hypr/eww/widget_power_menu open bar-window" },
+
+    ---------------------suspend_system------------------------
     { "f1", "hyprlock & sleep 2 && systemctl suspend" },
-    { "f9", "~/.config/hypr/eww/widget_lock/lock.sh"},
-
-    ------------------control_brillo_pantalla------------------
-    { "f6", "~/.config/mako/scripts/brightness_01.sh" },
-    { "f5", "~/.config/mako/scripts/brightness_02.sh" }, 
-
-    ------------------------Audio_config-----------------------
-    { "f10", "~/.config/mako/scripts/pause_audio.sh" },
 
     ---------------------capturas_de_pantalla------------------
-    -- { "Print", "~/.config/mako/scripts/screenshot_of_a_section.sh" },
     { "f2", "~/.config/mako/scripts/screenshot_of_a_section.sh" },
+    
+    ------------------zbarimg_for_scan_QR----------------------
+    { "f4", "~/.config/mako/scripts/zbar_QR.sh" },
+    
+    ------------------control_brillo_pantalla------------------
+    { "f5", "~/.config/mako/scripts/brightness_02.sh" }, 
+    { "f6", "~/.config/mako/scripts/brightness_01.sh" },
 
+    ------------------------Audio_config-----------------------
+    { "f7", "~/.config/mako/scripts/volume_03.sh" },
+   
 }
 
 local bluetooth =   {
@@ -267,4 +270,31 @@ hl.bind(mod_01 .. " + w", function()
 
 end)
 
+
+-------------------- Notification system info --------------------
+hl.bind(mod_01 .. "+" .. "z", function()
+
+    ---------------- Import and execute scripts ----------------
+    local proceso_python = io.popen("python ~/.config/mako/scripts/INA219_Battery_RP5.py", "r")
+    local proceso_bash   = io.popen("bash ~/.config/mako/scripts/info_system_rp5.sh", "r")
+
+    -------------------- Read system info --------------------
+    local salida_python = proceso_python:read("*a")
+    local salida_bash   = proceso_bash:read("*a")
+
+    proceso_python:close()
+    proceso_bash:close()
+
+    -------------------- Create system info text --------------------
+    local view_text = "󰂀  " .. salida_python .. salida_bash
+
+    -------------------- System info notification --------------------
+    hl.notification.create({
+        text        = view_text:gsub("%s+$", ""),
+        duration    = 10000,
+        color       = "rgb(226,226,226)",
+        font_size   = 16,
+    })
+
+end)
 
