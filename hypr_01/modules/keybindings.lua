@@ -38,7 +38,7 @@ local   bind_simple =   {
 local bind_no_simple    =   {
 
     { "q",  "command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'" },
-    { "l",  "~/.eww/target/release/eww -c ~/.config/hypr/eww/widget_power_menu open bar-window" },
+    { "l",  "quickshell -p  ~/.config/hypr/quickshell/power_menu.qml &" },
 
     ---------------------suspend_system------------------------
     { "f1", "hyprlock & sleep 2 && systemctl suspend" },

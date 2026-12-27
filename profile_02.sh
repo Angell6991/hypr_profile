@@ -4,7 +4,7 @@
 
 sleep   1
 
-killall eww  
+killall quickshell  
 killall dunst 
 
 sleep   1
@@ -14,14 +14,14 @@ mkdir   -p      ~/.config/hypr/
 cp      -r      hypr_02/* ~/.config/hypr
 
 
-~/.eww/target/release/eww -c ~/.config/hypr/eww/widget_clock daemon &
-~/.eww/target/release/eww -c ~/.config/hypr/eww/widget_clock open widget_clock_inf &
+# ~/.eww/target/release/eww -c ~/.config/hypr/eww/widget_clock daemon &
+# ~/.eww/target/release/eww -c ~/.config/hypr/eww/widget_clock open widget_clock_inf &
 
-~/.eww/target/release/eww -c ~/.config/hypr/eww/widget_inf_system daemon &
-~/.eww/target/release/eww -c ~/.config/hypr/eww/widget_inf_system open widget_inf &
+# ~/.eww/target/release/eww -c ~/.config/hypr/eww/widget_inf_system daemon &
+# ~/.eww/target/release/eww -c ~/.config/hypr/eww/widget_inf_system open widget_inf &
 
-~/.eww/target/release/eww -c ~/.config/hypr/eww/widget_gitf daemon &
-~/.eww/target/release/eww -c ~/.config/hypr/eww/widget_gitf open skull-icon-glass &
+# ~/.eww/target/release/eww -c ~/.config/hypr/eww/widget_gitf daemon &
+# ~/.eww/target/release/eww -c ~/.config/hypr/eww/widget_gitf open skull-icon-glass &
 
 
 
