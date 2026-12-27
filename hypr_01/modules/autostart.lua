@@ -17,13 +17,10 @@ local initial   =   {
     "kanata -c ~/.config/kanata.kbd & disown &", 
     -- "hyprpm reload &",
 
-    ----------------------iniciar_eww-----------------------
-    "~/.eww/target/release/eww -c ~/.config/hypr/eww/widget_inf_system daemon &",
-    "~/.eww/target/release/eww -c ~/.config/hypr/eww/widget_inf_system open widget_inf &",
-
-    "~/.eww/target/release/eww -c ~/.config/hypr/eww/widget_workspace daemon &",
-    "~/.eww/target/release/eww -c ~/.config/hypr/eww/widget_workspace open widget_workspace &",
-
+    --------------------iniciar_widget----------------------
+    "quickshell -p  ~/.config/hypr/quickshell/info.qml &", 
+    "quickshell -p  ~/.config/hypr/quickshell/workspaces.qml &",
+    
     "~/.config/mako/scripts/mode_cover_laptop.sh",
 
     ---------------------porta_papeles----------------------

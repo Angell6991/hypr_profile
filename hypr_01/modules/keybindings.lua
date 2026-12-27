@@ -12,7 +12,7 @@ local   bind_simple =   {
     { "space",  "fuzzel" },
  
     ---------------------suspend_system------------------------
-    { "f1", "~/.config/hypr/eww/widget_lock/lock.sh"},
+    { "f1", "~/.config/hypr/quickshell/lock.sh"},
     
     ---------------------capturas_de_pantalla------------------
     { "f2", "~/.config/mako/scripts/full_screenshot.sh" },

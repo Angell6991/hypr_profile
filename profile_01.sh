@@ -4,7 +4,7 @@
 
 sleep   1
 
-killall eww  
+killall quickshell  
 killall dunst 
 
 sleep   1
@@ -13,13 +13,8 @@ rm      -rf     ~/.config/hypr/
 mkdir   -p      ~/.config/hypr/
 cp      -r      hypr_01/* ~/.config/hypr
 
-~/.eww/target/release/eww -c ~/.config/hypr/eww/widget_inf_system daemon &
-~/.eww/target/release/eww -c ~/.config/hypr/eww/widget_inf_system open widget_inf &
-
-~/.eww/target/release/eww -c ~/.config/hypr/eww/widget_workspace daemon &
-~/.eww/target/release/eww -c ~/.config/hypr/eww/widget_workspace open widget_workspace &
-
-
+quickshell -p  ~/.config/hypr/quickshell/info.qml & 
+quickshell -p  ~/.config/hypr/quickshell/workspaces.qml &
 
 cp  starship_01.toml    ~/.config/starship.toml
 cp  fuzzel_01.ini       ~/.config/fuzzel/fuzzel.ini
