@@ -111,9 +111,9 @@ hl.layer_rule({
     -- animation = "slide 10%",
 })
 
------------------------- eww_widget ------------------------
+--------------------- quickshell_widget --------------------
 hl.layer_rule({
-    match = { namespace = "gtk-layer-shell" },
+    match = { namespace = "quickshell" },
     -- blur = true,
     -- blur_popups = true,
     -- ignore_alpha = 0.7,
