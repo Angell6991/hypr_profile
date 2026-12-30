@@ -4,12 +4,12 @@
 
 if pgrep -x "hypridle" > /dev/null; then
     notify-send "󱚳  System security:" "automatic screen lock disabled"
-    ~/.eww/target/release/eww -c ~/.config/hypr/eww/widget_lock/ open lock-icon-glass &
+    quickshell -p  ~/.config/hypr/quickshell/lock.qml &
     pkill -x hypridle
 
 else
     notify-send "󱎚  System security:" "automatic screen lock activated"
-    ~/.eww/target/release/eww -c ~/.config/hypr/eww/widget_lock kill &
+    pkill -f "quickshell -p.*lock.qml"
     hypridle &
 
     # hyprctl reload &
